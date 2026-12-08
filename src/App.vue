@@ -3,6 +3,7 @@
     <v-main >
       <router-view :key="route.fullPath" />
     </v-main>
+    <TermosAceite />
     <v-snackbar v-model="showUpdatePrompt" location="bottom left" :timeout="-1" color="primary" multi-line>
       Uma nova versão do Painel está disponível.
       <template #actions>

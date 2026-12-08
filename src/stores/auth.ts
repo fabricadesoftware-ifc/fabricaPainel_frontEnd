@@ -20,6 +20,8 @@ export const useAuth = defineStore("user", () => {
       is_advisor: null,
       is_evaluator: null,
       is_collaborator: null,
+      // LGPD: aceitou a versão atual dos termos (vem do backend; undefined = ainda não sabemos = não aceitou)
+      termos_aceitos: false as boolean | undefined,
     },
     tokenEmail: "",
     students: [] as Array<{ id: string; name: string }>,
@@ -39,8 +41,15 @@ export const useAuth = defineStore("user", () => {
   const refresh = computed(() => state.value.refresh);
   const resetPasswordToken = computed(() => state.value.resetPasswordToken);
   const uid = computed(() => state.value.user.id);
-  // métricas: manda o id do usuário logado para o Matomo e o OpenReplay (null no logout)
-  watch(() => state.value.user?.id, (id) => (window as unknown as { __metricasUsuario?: (id: string | number | null) => void }).__metricasUsuario?.(id || null), { immediate: true });
+  // LGPD: aceitou a versão atual dos termos de uso e da política de privacidade?
+  const termosAceitos = computed(() => state.value.user?.termos_aceitos === true);
+  // métricas: manda o id do usuário logado para o Matomo e o OpenReplay (null no logout).
+  // Só depois do aceite dos termos: antes disso a navegação não é gravada.
+  watch(
+    () => [state.value.user?.id, termosAceitos.value] as const,
+    ([id, aceitos]) => (window as unknown as { __metricasUsuario?: (id: string | number | null) => void }).__metricasUsuario?.(id && aceitos ? id : null),
+    { immediate: true }
+  );
   const formattedStudents = computed(() => {
     return state.value.students.map((student: { name: string }) => {
       return student.name;
@@ -231,10 +240,17 @@ export const useAuth = defineStore("user", () => {
       is_advisor: null,
       is_evaluator: null,
       is_collaborator: null,
+      termos_aceitos: false,
     };
     state.value.team = null;
     state.value.userTeam = {};
     router.push('/')
+  };
+
+  // LGPD: registra o aceite no backend e libera o uso (a janela de termos some)
+  const aceitarTermos = async () => {
+    await authService.aceitarTermos();
+    state.value.user = { ...state.value.user, termos_aceitos: true };
   };
 
   const getStudents = async () => {
@@ -456,6 +472,8 @@ export const useAuth = defineStore("user", () => {
     verifyToken,
     checkAuth,
     refreshUser,
+    termosAceitos,
+    aceitarTermos,
     login,
     logout,
     getTeam,

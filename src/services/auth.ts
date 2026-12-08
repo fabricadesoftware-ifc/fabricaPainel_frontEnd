@@ -95,6 +95,16 @@ class AuthService {
     await api.post('token/logout/', { refresh })
   }
 
+  // LGPD: registra que o usuário logado aceitou a versão atual dos termos de uso e da privacidade
+  async aceitarTermos (): Promise<{ termos_aceitos: boolean; termos_versao: string }> {
+    try {
+      const { data } = await api.post('users/aceitar-termos/')
+      return data
+    } catch (error) {
+      this.handleError(error, 'Não foi possível registrar o aceite. Tente de novo.')
+    }
+  }
+
   async getUserTeam (id: string) {
     try {
       const { data } = await api.get(`team/?team_member_id=${id}`)
