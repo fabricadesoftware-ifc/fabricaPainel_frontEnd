@@ -37,7 +37,7 @@ const secoes: SecaoLegal[] = [
     titulo: 'Registro de uso e da navegação',
     paragrafos: [
       'Para medir o uso e encontrar erros, o sistema registra estatísticas de acesso (páginas visitadas, erros) e, para usuários logados, a navegação dentro do sistema (cliques, telas e chamadas ao servidor).',
-      'Senhas, tokens e dados pessoais como nome, e-mail, CPF e telefone são ocultados nesse registro. As gravações da navegação são apagadas automaticamente em até 2 dias.',
+      'Nesse registro são ocultados os campos de formulário, senhas, tokens, e-mails e o seu nome no topo da tela; nas chamadas ao servidor, também nome, e-mail, CPF, telefone e matrícula. Outras informações exibidas na tela (como nomes de equipes e de trabalhos) podem aparecer. Só a equipe da Fábrica de Software acessa as gravações, que são apagadas automaticamente em até 2 dias.',
       'Com sua autorização na hora, a equipe de suporte pode ver sua tela ao vivo para ajudar; você pode recusar.',
       'Os detalhes estão na Política de privacidade.',
     ],

@@ -30,7 +30,7 @@ const secoes: SecaoLegal[] = [
     titulo: 'Registro de uso e da navegação',
     paragrafos: [
       'Estatísticas de acesso (Matomo): páginas visitadas, tempo de uso e erros, para entender como o sistema é usado.',
-      'Registro da navegação (OpenReplay), só de usuários logados: cliques, telas e chamadas ao servidor, para reproduzir e corrigir erros. Campos de formulário, senhas, tokens, e-mails e outros dados pessoais são ocultados antes do envio. As gravações são apagadas automaticamente em até 2 dias.',
+      'Registro da navegação (OpenReplay), só de usuários logados que aceitaram estes termos: cliques, telas e chamadas ao servidor, para reproduzir e corrigir erros. Antes do envio são ocultados os campos de formulário, senhas, tokens, e-mails e o seu nome no topo da tela; nas chamadas ao servidor, também nome, e-mail, CPF, telefone e matrícula. Outras informações exibidas na tela (como nomes de equipes e de trabalhos) podem aparecer. Só a equipe da Fábrica de Software acessa as gravações, que são apagadas automaticamente em até 2 dias.',
       'Suporte ao vivo: a equipe só vê sua tela ou controla o navegador se você autorizar na hora, e você pode recusar.',
       'As duas ferramentas ficam em servidores do próprio IFC, não em serviços de terceiros.',
     ],

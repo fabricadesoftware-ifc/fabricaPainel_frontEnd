@@ -29,7 +29,7 @@ onMounted(() => {
             <img class="h-100 w-100 rounded-pill" src="@/assets/images/user-image.png" />
           </div> -->
 
-          <p :style="{ fontSize: width > 780 ? '16px' : '12px' }">{{ username }}</p>
+          <p data-openreplay-obscured :style="{ fontSize: width > 780 ? '16px' : '12px' }">{{ username }}</p>
 
           <!-- <img src="@/assets/icons/menu.svg" style="width: 14px; height: 14px;" alt=""> -->
           <v-icon size="x-large">mdi-chevron-down</v-icon>

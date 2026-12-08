@@ -183,7 +183,7 @@ onBeforeMount(() => {
 
       <div v-else class="d-flex flex-column justify-center align-center">
         <VListItem>
-          <VListItemTitle>{{ authStore.user.name }}</VListItemTitle>
+          <VListItemTitle data-openreplay-obscured>{{ authStore.user.name }}</VListItemTitle>
         </VListItem>
 
         <VListItem>
