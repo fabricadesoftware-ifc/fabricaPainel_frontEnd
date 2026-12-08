@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@mdi/font": "7.4.47",
+    "@openreplay/tracker": "18.2.0",
+    "@openreplay/tracker-vuex": "4.0.3",
     "@vueuse/core": "^13.6.0",
     "axios": "^1.11.0",
     "core-js": "^3.45.0",

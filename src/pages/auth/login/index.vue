@@ -74,6 +74,11 @@ const login = async () => {
                   @click:append-inner="visible = !visible" />
 
                 <AuthButton alternative_text="Esqueceu sua senha? Clique aqui" router_link="/auth/get-password" />
+                <p class="text-caption text-medium-emphasis text-center mt-4">
+                  Ao entrar, você concorda com os
+                  <router-link to="/termos" target="_blank">Termos de uso</router-link> e a
+                  <router-link to="/privacidade" target="_blank">Política de privacidade</router-link>.
+                </p>
               </v-form>
              
             </v-card-text>
