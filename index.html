@@ -88,29 +88,6 @@
   <div id="app"></div>
   <script type="module" src="/src/main.ts"></script>
 
-  <!-- BEGIN PLERDY CODE -->
-  <script type="text/javascript" defer data-plerdy_code='1'>
-    // Carregado só depois da página (load + tempo ocioso) para não competir com o app
-    // na conexão lenta. Se o script falhar ou demorar, nada depende dele.
-    _site_hash_code = "521170bede24677390473a87d54315e9", _suid = 65163;
-    function loadPlerdy() {
-      try {
-        var plerdyScript = document.createElement("script");
-        plerdyScript.dataset.plerdymainscript = "plerdymainscript";
-        plerdyScript.async = true;
-        plerdyScript.src = "https://a.plerdy.com/public/js/click/main.js?v=" + Math.random();
-        document.head.appendChild(plerdyScript);
-      } catch (t) { console.log(t, "unable add script tag") }
-    }
-    function schedulePlerdy() {
-      if ("requestIdleCallback" in window) requestIdleCallback(loadPlerdy, { timeout: 5000 });
-      else setTimeout(loadPlerdy, 2000);
-    }
-    if (document.readyState === "complete") schedulePlerdy();
-    else window.addEventListener("load", schedulePlerdy);
-  </script>
-  <!-- END PLERDY CODE -->
-
       <script>
       console.log(
         '%c\n' +
