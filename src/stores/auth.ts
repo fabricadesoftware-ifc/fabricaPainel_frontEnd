@@ -1,4 +1,4 @@
-import { computed } from "vue";
+import { computed, watch } from "vue";
 import { defineStore } from "pinia";
 import { jwtDecode } from "jwt-decode";
 import authService from "@/services/auth";
@@ -39,6 +39,8 @@ export const useAuth = defineStore("user", () => {
   const refresh = computed(() => state.value.refresh);
   const resetPasswordToken = computed(() => state.value.resetPasswordToken);
   const uid = computed(() => state.value.user.id);
+  // métricas: manda o id do usuário logado para o Matomo e o OpenReplay (null no logout)
+  watch(() => state.value.user?.id, (id) => (window as unknown as { __metricasUsuario?: (id: string | number | null) => void }).__metricasUsuario?.(id || null), { immediate: true });
   const formattedStudents = computed(() => {
     return state.value.students.map((student: { name: string }) => {
       return student.name;
