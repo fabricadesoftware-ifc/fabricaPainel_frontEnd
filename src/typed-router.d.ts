@@ -39,6 +39,8 @@ declare module 'vue-router/auto-routes' {
     '/panel/works/': RouteRecordInfo<'/panel/works/', '/panel/works', Record<never, never>, Record<never, never>>,
     '/panel/works/add/': RouteRecordInfo<'/panel/works/add/', '/panel/works/add', Record<never, never>, Record<never, never>>,
     '/panel/works/view/[id]': RouteRecordInfo<'/panel/works/view/[id]', '/panel/works/view/:id', { id: ParamValue<true> }, { id: ParamValue<false> }>,
+    '/privacidade': RouteRecordInfo<'/privacidade', '/privacidade', Record<never, never>, Record<never, never>>,
+    '/termos': RouteRecordInfo<'/termos', '/termos', Record<never, never>, Record<never, never>>,
     '/user-support/': RouteRecordInfo<'/user-support/', '/user-support', Record<never, never>, Record<never, never>>,
     '/validar-certificado/': RouteRecordInfo<'/validar-certificado/', '/validar-certificado', Record<never, never>, Record<never, never>>,
     '/validar-certificado/[hash]': RouteRecordInfo<'/validar-certificado/[hash]', '/validar-certificado/:hash', { hash: ParamValue<true> }, { hash: ParamValue<false> }>,
@@ -137,6 +139,14 @@ declare module 'vue-router/auto-routes' {
     }
     'src/pages/panel/works/view/[id].vue': {
       routes: '/panel/works/view/[id]'
+      views: never
+    }
+    'src/pages/privacidade.vue': {
+      routes: '/privacidade'
+      views: never
+    }
+    'src/pages/termos.vue': {
+      routes: '/termos'
       views: never
     }
     'src/pages/user-support/index.vue': {

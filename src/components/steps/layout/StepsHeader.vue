@@ -51,7 +51,7 @@ const progressPercent = computed(() => {
         </div>
         <div class="d-flex align-center jusitfy-center ga-3" v-if="width > 950">
             <VImg :src="user.img" width="40" rounded="xl"></VImg>
-            <p class="font-weight-bold me-10" style="font-size: 15px;">{{ user.name }}</p>
+            <p class="font-weight-bold me-10" data-openreplay-obscured style="font-size: 15px;">{{ user.name }}</p>
         </div>
         <VAppBarNavIcon v-else size="large" @click="$emit('openNav')"></VAppBarNavIcon>
     </div>
