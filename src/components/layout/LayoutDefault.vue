@@ -70,12 +70,16 @@
     <footer class="pt-16 pb-2 px-6">
       <v-container>
         <v-row>
-          <v-col class="d-flex justify-start align-center" cols="6" md="10">
+          <v-col class="d-flex justify-start align-center" cols="6" md="8">
             <a href="https://fabricadesoftware.ifc.edu.br/">
               <img class="h-8" src="@/assets/footer_logos.png" />
             </a>
           </v-col>
-          <v-col class="d-flex justify-end align-center" cols="6" md="2">
+          <v-col class="d-flex justify-end align-center ga-4" cols="6" md="4">
+            <span class="text-caption text-no-wrap">
+              <router-link to="/termos">Termos</router-link> ·
+              <router-link to="/privacidade">Privacidade</router-link>
+            </span>
             <v-btn class="border border-primary" color="info" icon="mdi-help" rounded="xl" size="small" to="/"
               variant="tonal" />
           </v-col>
